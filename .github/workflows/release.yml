@@ -16,5 +16,5 @@ jobs:
         working-directory: release
         run: |
           v=$(cat VERSION)
-          gh release create "v$v" "Sekretar.dmg" "Sekretar-$v.zip" appcast.xml --target main --latest --title "Секретарь $v" --notes-file "Sekretar-$v.md"
+          gh release create "v$v" "AurumTwin.dmg" "AurumTwin-$v.zip" appcast.xml --target main --latest --title "Aurum Twin $v" --notes-file "AurumTwin-$v.md"
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/upload"
