@@ -1,0 +1,20 @@
+# Превращает присланные файлы в выпуск. Запускается сам, когда основной проект передаёт новую версию.
+name: Выпуск версии
+on:
+  push:
+    branches: [upload]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Выпуск
+        working-directory: release
+        run: |
+          v=$(cat VERSION)
+          gh release create "v$v" "Sekretar.dmg" "Sekretar-$v.zip" appcast.xml --target main --latest --title "Секретарь $v" --notes-file "Sekretar-$v.md"
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/upload"
